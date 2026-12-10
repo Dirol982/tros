@@ -111,7 +111,7 @@ def header(slug):
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{href}"{cur if href == slug else ""}>{name}</a>' for href, name in NAV[1:])
     if slug == "index.html":
-        links += '<a class="nav-blog" href="blog/index.html">Советы</a>'
+        links += '<a class="nav-blog" href="blog/index.html">Блог</a>'
     return f"""<a class="skip" href="#main">Перейти к содержимому</a>
 <div class="topbar"><div class="wrap">
   <span><i class="dot" aria-hidden="true"></i>{HOURS} · приём по записи</span>
