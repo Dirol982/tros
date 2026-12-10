@@ -359,3 +359,14 @@ a.svc:hover { border-color: var(--ink); transform: translateY(-2px); }
   .draw-in { stroke-dasharray: 1400; stroke-dashoffset: 0; animation: draw 1.6s ease-out both; }
   @keyframes draw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
 }
+
+
+/* Ссылку на новый раздел показываем в меню главной, не дублируя соседний CTA. */
+.site-header:has(.nav-blog) .header-cta { display: none; }
+@media (min-width: 1081px) and (max-width: 1320px) {
+  .site-header:has(.nav-blog) .wrap { gap: 12px; }
+  .site-header:has(.nav-blog) .nav a { padding-inline: 6px; }
+}
+@media (min-width: 1081px) and (max-width: 1200px) {
+  .site-header:has(.nav-blog) .header-phone { display: none; }
+}

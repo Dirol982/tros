@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from layout import SITE, footer, head, header  # noqa: E402
+from pages_blog import ARTICLE, INDEX, blog_article, blog_index, related_block  # noqa: E402
 from pages_gomel import gomel  # noqa: E402
 from pages_inner import diagnostika, izgotovlenie, kontakty, po_belarusi, remont_kulis, remont_trosov  # noqa: E402
 from pages_main import index  # noqa: E402
@@ -16,7 +17,7 @@ PAGES = [index, remont_trosov, remont_kulis, izgotovlenie, diagnostika, po_belar
 
 
 def render(page, body, artifact=False):
-    html = head(page, artifact=artifact) + "\n" + header(page["slug"]) + body + footer()
+    html = head(page, artifact=artifact) + "\n" + header(page["slug"]) + body + related_block(page["slug"]) + footer()
     return html if artifact else html + "\n</body>\n</html>\n"
 
 
@@ -43,13 +44,18 @@ def main(artifact_dir=None):
             urls.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><priority>{prio}</priority></url>")
         if artifact_dir and page["slug"] == "index.html":
             pathlib.Path(artifact_dir, "index.html").write_text(render(page, body, artifact=True), encoding="utf-8")
+    for slug, contents in ((INDEX, blog_index()), (ARTICLE, blog_article())):
+        target = ROOT / slug
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists() or target.read_text(encoding="utf-8") != contents:
+            target.write_text(contents, encoding="utf-8")
     sitemap.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(
         f"User-agent: *\nDisallow: /izmeneniya.html\nDisallow: /tools/\nDisallow: /deploy/\n\nSitemap: {SITE}/sitemap.xml\n",
         encoding="utf-8")
-    print("built", len(PAGES), "pages")
+    print("built", len(PAGES) + 2, "pages")
 
 
 if __name__ == "__main__":
