@@ -63,9 +63,18 @@ def head(page, *, artifact=False):
     graph = [ORG] + page.get("schema", [])
     if page.get("crumbs"):
         items = [{"@type": "ListItem", "position": 1, "name": "Главная", "item": SITE + "/"}]
-        items.append({"@type": "ListItem", "position": 2, "name": page["crumbs"], "item": url})
+        for name, parent_slug in page.get("parent_crumbs", []):
+            items.append({"@type": "ListItem", "position": len(items) + 1, "name": name,
+                          "item": f"{SITE}/{parent_slug}"})
+        items.append({"@type": "ListItem", "position": len(items) + 1, "name": page["crumbs"], "item": url})
         graph.append({"@type": "BreadcrumbList", "itemListElement": items})
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+    extra = []
+    if page.get("stylesheet"):
+        extra.append(f'<link rel="stylesheet" href="{page["stylesheet"]}">')
+    if page.get("share_image"):
+        extra.append(f'<meta property="og:image" content="{page["share_image"]}">')
+    extra_meta = "".join(f"{line}\n" for line in extra)
     meta = f"""<title>{page['title']}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{page['description']}">
@@ -83,7 +92,7 @@ def head(page, *, artifact=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="assets/styles.css">
-<script type="application/ld+json">
+{extra_meta}<script type="application/ld+json">
 {ld}
 </script>"""
     if artifact:
