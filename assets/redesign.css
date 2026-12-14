@@ -89,67 +89,122 @@ html{scroll-padding-top:90px}
 .article-services{grid-template-columns:repeat(3,minmax(0,1fr))}
 .article-services .svc.wide{grid-column:auto}
 @media(max-width:900px){.article-services{grid-template-columns:1fr}}
-/* Some Android webviews use a 980–1100 px layout viewport in portrait mode.
-   Do not show the desktop composition just because that viewport is wide. */
-@media (orientation:portrait) and (min-width:761px) and (max-width:1200px){
- :root,:root:not([data-theme=dark]){--step-0:1.45rem;--step--1:1.1rem;--step-1:1.55rem;--step-3:clamp(2.75rem,6vw,4.2rem);--gutter-l:5vw}
- .prototype-hero{padding:46px 0 60px}
- .prototype-hero .hero-grid,.gomel-hero-grid,.anatomy,.gomel-faq-layout{grid-template-columns:minmax(0,1fr);min-height:0}
- .prototype-hero .hero-copy{gap:23px}
- .prototype-hero h1{max-width:15ch;font-size:clamp(3.7rem,8.3vw,5.4rem)}
- .prototype-hero .lead{max-width:46ch}
- .site-header .wrap,.journal-header .wrap{min-height:96px}
- .logo svg{width:56px;height:56px}
- .logo strong{font-size:1.75rem}
- .logo small{font-size:1rem}
- .menu-btn{display:grid;place-items:center;width:68px;height:68px}
- .site-header .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;margin:0;background:var(--surface);max-height:calc(100dvh - 96px);overflow:auto;padding:14px var(--gutter-r) 22px var(--gutter-l)}
- .site-header .nav.open{display:flex}
- .site-header .nav a{font-size:1.4rem;min-height:62px}
- .btn{font-size:1.24rem;min-height:66px}
- .eyebrow{font-size:.98rem}
- .svc p,.fault p,.svc .more,.journal-card p{font-size:1.22rem}
- .anatomy .drawing{position:relative;top:0}
- #services .services,.article-services{grid-template-columns:1fr}
- #services .services .svc{min-height:0}
- #services .services .svc h3{font-size:2rem}
+
+/* Decorative photographs have their own frames, never text on top. */
+.photo-cover{margin:0;position:relative;isolation:isolate;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#25383d}
+.photo-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 57%}
+.shop-scene{background:#263a3e}
+.scene-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(26px,4vw,60px);align-items:start}
+.scene-grid .photo-cover{aspect-ratio:1.27}
+.scene-grid .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.scene-grid .steps li{padding:17px 0 4px;border-top-color:#64767a}
+.scene-grid .steps li::after{display:none}
+.region-side{min-width:0;display:grid;gap:14px}
+.region-side .photo-cover{aspect-ratio:2.4}
+.service-billboard>.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(24px,5vw,80px)}
+.service-billboard>.wrap>.photo-cover{grid-column:2;grid-row:1/span 5;align-self:center}
+.service-billboard>.wrap>:not(.photo-cover){grid-column:1}
+@media (min-width:901px) and (orientation:landscape){
+ .prototype-hero .hero-grid{min-height:min(570px,calc(100svh - 220px))}
 }
-@media(max-width:640px){
- :root,:root:not([data-theme=dark]){--step-0:1.0625rem}
- .prototype-hero .lead{font-size:1.0625rem;line-height:1.5}
-}
-@media (orientation:portrait) and (min-width:761px) and (max-width:1200px){
- .journal-hero-grid,.journal-card,.journal-article-layout{grid-template-columns:minmax(0,1fr)}
- .journal-aside nav{position:static}
- .journal-body p,.journal-body li,.journal-aside a,.journal-lede{font-size:var(--step-0);line-height:1.6}
- .journal-body h2{font-size:clamp(2rem,4vw,3rem)}
- .journal-body h3{font-size:clamp(1.65rem,3vw,2.3rem)}
- .crumbs{font-size:1.12rem}
-}
-@media (orientation:portrait) and (min-width:761px) and (max-width:1200px) and (max-device-width:600px),
-       (orientation:portrait) and (min-width:761px) and (max-width:1200px) and (pointer:coarse){
- :root,:root:not([data-theme=dark]){--step-0:4vw;--step-1:4.05vw;--step--1:3.3vw}
- .site-header .wrap{min-height:105px}
- .site-header .nav{max-height:calc(100dvh - 105px)}
- .menu-btn{width:100px;height:100px}
- .menu-btn svg{width:40px;height:40px}
- .site-header .nav a{font-size:3.9vw;min-height:103px}
- .btn{min-height:104px;font-size:3.7vw;padding-inline:32px}
- .eyebrow,.crumbs,.tag{font-size:3vw}
- .svc p,.svc .more,.fault p,.journal-card p,.journal-body p,.journal-body li,.journal-aside a{font-size:var(--step-0)}
- .journal-body h2,.svc h3,.fault h3{font-size:5vw}
- .prototype-hero .lead{max-width:38ch}
+@supports (animation-timeline:view()){
+ @media (min-width:1081px) and (orientation:landscape) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .photo-depth{view-timeline:--workbench block}
+  .photo-depth img{inset:-6% 0;width:100%;height:112%;animation:bench-drift 1ms linear both;animation-timeline:--workbench;animation-range:entry 0% exit 100%}
+  @keyframes bench-drift{from{transform:translateY(-4.5%)}to{transform:translateY(4.5%)}}
+ }
 }
 .skip:not(:focus){clip-path:inset(50%)}
-@media (orientation:portrait) and (min-width:761px) and (max-width:1200px) and (max-device-width:600px),
-       (orientation:portrait) and (min-width:761px) and (max-width:1200px) and (pointer:coarse){
- .steps{grid-template-columns:minmax(0,1fr);gap:25px}
- .steps li{font-size:var(--step-0)}
- .steps h3{font-size:1.08em}
- .steps p{font-size:1em}
+
+/* One typographic scale for real phones, portrait webviews and narrow windows. */
+:root{
+ --narrow-scale:1;
+ --read-body:calc(18px * var(--narrow-scale));
+ --read-label:calc(16px * var(--narrow-scale));
+ --read-title:calc(22px * var(--narrow-scale));
+ --read-h2:calc(30px * var(--narrow-scale));
+ --read-h1:calc(38px * var(--narrow-scale));
+ --read-hit:calc(48px * var(--narrow-scale));
+ --read-pad:calc(16px * var(--narrow-scale));
 }
-@media (orientation:portrait) and (min-width:761px) and (max-width:1200px) and (max-device-width:600px),
-       (orientation:portrait) and (min-width:761px) and (max-width:1200px) and (pointer:coarse){
- .transport,.split,.split-wide,.cards-2,.cards-3{grid-template-columns:minmax(0,1fr)}
- .sticky-aside{position:static}
+@media (orientation:portrait) and (min-width:761px) and (max-device-width:720px),
+       (orientation:portrait) and (min-width:761px) and (max-aspect-ratio:10/19) and (any-pointer:coarse){
+ :root:not([data-tall-mobile]){
+  --read-body:max(18px,4.62vw);--read-label:max(16px,4.1vw);--read-title:max(22px,5.5vw);
+  --read-h2:max(30px,7.6vw);--read-h1:max(37px,9.4vw);--read-hit:max(48px,12.35vw);--read-pad:max(16px,4vw)
+ }
 }
+@media (max-width:760px),(orientation:portrait){
+ :root,:root:not([data-theme=dark]){
+  --step-0:var(--read-body);--step-1:var(--read-body);--step--1:var(--read-label);
+  --step-3:var(--read-h2);--step-4:var(--read-h1)
+ }
+ html{scroll-padding-top:calc(var(--read-hit) + 28px)}
+ body{font-size:var(--read-body);line-height:1.56}
+ h1,.prototype-hero h1,.gomel-hero h1,.page-head h1,.journal-intro h1{font-size:var(--read-h1);line-height:1.07}
+ h2,.journal-body h2{font-size:var(--read-h2);line-height:1.14}
+ h3,.svc h3,#services .services .svc h3,.gomel-card h3,.fault h3,.steps h3,.journal-card-copy h2,.journal-body h3,.repair-options .panel h3{font-size:var(--read-title);line-height:1.23}
+ .logo strong{font-size:var(--read-title)} .logo small{line-height:1.25;margin-top:.15em}
+ .logo small,.eyebrow,.svc .code,.crumbs,.tag,.steps li::before,.diag .ok b,.diag .bad b,.site-footer h3,.site-footer .legal,.region span,.fault .num{
+  font-size:var(--read-label);line-height:1.38;letter-spacing:0
+ }
+ .eyebrow,.svc .code,.diag .ok b,.diag .bad b,.site-footer h3{text-transform:none}
+ .site-footer h3,.band-ink .eyebrow,.band-ink .steps li::before{color:#ffbfaa}
+ .site-footer .legal{opacity:1;color:#e2e8e4}
+ .lead,.prototype-hero .lead,.svc p,.svc .more,.fault p,.steps p,.diag .ok,.diag .bad,
+ .journal-card-copy p,.journal-body p,.journal-body li,.journal-aside a,.journal-more,.faq summary,.faq details p,
+ .region b,.site-footer a,.foot-intro p{font-size:var(--read-body);line-height:1.55}
+ .crumbs a,.tag:is(a),.btn,.faq summary,.menu-btn,.journal-header nav a,.journal-footer nav a,.journal-aside a,.journal-related a,.site-footer a{
+  min-height:var(--read-hit)
+ }
+ .crumbs{gap:0 .55em;align-items:center}
+ .crumbs a{display:inline-flex;align-items:center}
+ .menu-btn{display:grid;place-items:center;width:var(--read-hit);height:var(--read-hit)}
+ .menu-btn svg{width:calc(var(--read-hit)*.48);height:calc(var(--read-hit)*.48)}
+ .site-header .wrap,.journal-header .wrap{min-height:calc(var(--read-hit) + 20px)}
+ .site-header .nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;margin:0;max-height:calc(100dvh - var(--read-hit) - 20px);overflow:auto;padding:0 var(--gutter-r) var(--read-pad) var(--gutter-l);background:var(--surface);border-bottom:1px solid var(--line)}
+ .site-header .nav.open{display:flex}
+ .site-header .nav a{font-size:var(--read-body);min-height:var(--read-hit);border-bottom:1px solid var(--line);border-radius:0;padding:0 .35em}
+ .logo svg{width:calc(var(--read-hit)*.78);height:calc(var(--read-hit)*.78)}
+ .btn{font-size:var(--read-body);line-height:1.22;padding:.47em .95em}
+ .hero-actions .btn{max-width:100%}
+ .prototype-hero .hero-grid,.hero-grid,.gomel-hero-grid,.scene-grid,.split,.split-wide,.anatomy,.gomel-faq-layout,.transport,.regions,.cards-2,.cards-3,.article-services,#services .services,.service-billboard>.wrap,.journal-hero-grid,.journal-card,.journal-article-layout{grid-template-columns:minmax(0,1fr)}
+ .prototype-hero .hero-grid{min-height:0}
+ .prototype-hero .hero-copy{gap:.8em}
+ .prototype-hero .hero-actions{margin-top:.1em}
+ .scene-grid .photo-cover,.region-side .photo-cover{aspect-ratio:3/2}
+ .scene-grid .steps,.steps{grid-template-columns:minmax(0,1fr);gap:14px}
+ .service-billboard>.wrap>.photo-cover{grid-column:1;grid-row:auto;margin-top:var(--read-pad)}
+ .anatomy .drawing,.sticky-aside,.journal-aside nav{position:static}
+ .drawing .svg-text-muted{display:none}
+ .faults .fault{min-height:var(--read-hit);grid-template-columns:minmax(0,1fr);gap:.35em;padding:var(--read-pad)}
+ .fault .num{grid-row:auto;width:1.9em;height:1.9em}
+ .fault .num,.fault h3,.fault p{justify-self:start}
+ .faults .fault p{margin:0}
+ .faq summary{padding:var(--read-pad) calc(var(--read-label)*2.3) var(--read-pad) var(--read-pad);line-height:1.35}
+ .faq summary::after{font-size:var(--read-title);right:.6em}
+ .faq details>div{padding:0 var(--read-pad) var(--read-pad)}
+ .journal-header .wrap,.journal-footer .wrap{align-items:flex-start;flex-direction:column;gap:.15em;padding-block:.5em}
+ .journal-header nav a,.journal-footer nav a{font-size:var(--read-label);line-height:1.2}
+ .journal-header nav,.journal-footer nav{gap:0 1em}
+ .journal-brand{font-size:var(--read-title)}
+ .site-footer .cols{grid-template-columns:minmax(0,1fr);gap:20px}
+ .site-footer h3{margin-bottom:5px}
+ .site-footer .legal{margin-top:28px}
+ .skip{font-size:var(--read-label)}
+}
+@media (max-width:420px),(orientation:portrait) and (min-width:761px) and (max-aspect-ratio:10/19){
+ .prototype-hero .hero-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ .prototype-hero .hero-actions .btn{width:100%}
+}
+@media (max-width:360px){
+ :root{--read-h1:34px;--read-h2:27px}
+}
+@media (max-width:760px),(orientation:portrait){
+ .gomel-hero .btn,.gomel-contact .btn,.gomel-faq-layout summary{min-height:var(--read-hit)}
+}
+@media (max-width:760px),(orientation:portrait){
+ .region span{font-size:var(--read-body);line-height:1.5}
+}
+.site-footer h3,.band-ink .eyebrow,.band-ink .steps li::before{color:#ffbfaa}
+.site-footer .legal{opacity:1;color:#e2e8e4}

@@ -1,4 +1,26 @@
 (function () {
+  // Android desktop-mode may report a large CSS viewport on a small touch screen.
+  // Do not alter page zoom; scale only the type and controls for a verified mismatch.
+  var doc = document.documentElement;
+  function syncPortraitScale() {
+    var w = document.documentElement.clientWidth;
+    var physical = window.screen && Number(window.screen.width);
+    var vv = window.visualViewport;
+    var touch = navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches;
+    var portrait = matchMedia('(orientation: portrait)').matches;
+    var factor = physical > 260 && physical < 720 ? w / physical : 1;
+    if (vv && vv.scale > 0.22 && vv.scale < 0.88) factor = Math.max(factor, 1 / vv.scale);
+    if (portrait && touch && w > 760 && factor > 1.2) {
+      doc.setAttribute('data-tall-mobile', '');
+      doc.style.setProperty('--narrow-scale', Math.min(5, factor).toFixed(3));
+    } else {
+      doc.removeAttribute('data-tall-mobile');
+      doc.style.removeProperty('--narrow-scale');
+    }
+  }
+  syncPortraitScale();
+  window.addEventListener('resize', syncPortraitScale, {passive:true});
+
   // Мобильное меню
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('nav');
