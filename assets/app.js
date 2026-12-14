@@ -1,7 +1,28 @@
 (function () {
+  var doc = document.documentElement;
+  var themeButton = document.querySelector('.theme-toggle');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function setTheme(theme, save) {
+    var dark = theme === 'dark';
+    doc.dataset.theme = dark ? 'dark' : 'light';
+    if (themeMeta) themeMeta.content = dark ? '#121110' : '#f7f5f0';
+    if (themeButton) themeButton.setAttribute('aria-pressed', String(dark));
+    if (save) {
+      try { localStorage.setItem('tros.color-theme', doc.dataset.theme); } catch (_) {}
+    }
+  }
+  if (themeButton) {
+    setTheme(doc.dataset.theme, false);
+    themeButton.hidden = false;
+    themeButton.addEventListener('click', function () {
+      setTheme(doc.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    });
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'tros.color-theme') setTheme(event.newValue, false);
+    });
+  }
   // Android desktop-mode may report a large CSS viewport on a small touch screen.
   // Do not alter page zoom; scale only the type and controls for a verified mismatch.
-  var doc = document.documentElement;
   function syncPortraitScale() {
     var w = document.documentElement.clientWidth;
     var physical = window.screen && Number(window.screen.width);
