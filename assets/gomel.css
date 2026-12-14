@@ -1,0 +1,66 @@
+/* Regional landing. Existing typography, colour and components, scoped layout only. */
+.gomel-hero { padding-block: 28px clamp(48px, 8vw, 100px); }
+.gomel-hero-grid {
+  min-height: min(620px, 70svh);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  padding-top: 32px;
+}
+.gomel-hero h1 { font-size: clamp(2rem, 1.75rem + 2.2vw, 3.65rem); }
+.gomel-hero h1 span { display: block; color: var(--accent); }
+.gomel-hero .hero-copy { max-width: 37rem; }
+.gomel-figure {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 46px);
+  min-height: clamp(160px, 30vw, 390px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.gomel-figure img { display: block; width: 100%; height: auto; }
+.gomel-section { scroll-margin-top: 76px; }
+.gomel-route {
+  display: grid;
+  grid-template-columns: auto minmax(24px, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 3vw, 32px);
+  margin-bottom: clamp(28px, 5vw, 56px);
+  padding-block: 16px;
+  font: 600 clamp(1.1rem, .7rem + 2.6vw, 2.6rem)/1.2 var(--f-display);
+}
+.gomel-route-line { position: relative; height: 2px; background: var(--accent); }
+.gomel-route-line::before, .gomel-route-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border: solid var(--accent);
+  border-width: 2px 2px 0 0;
+}
+.gomel-route-line::before { left: 0; transform: translateY(-50%) rotate(-135deg); }
+.gomel-route-line::after { right: 0; transform: translateY(-50%) rotate(45deg); }
+.gomel-card.svc { grid-column: auto; }
+.gomel-faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(24px, 6vw, 84px); }
+.gomel-faq-layout summary { min-height: 48px; }
+.gomel-contact .panel { padding: clamp(24px, 6vw, 72px); }
+.gomel-contact h2 { max-width: 27ch; }
+.gomel-hero .btn, .gomel-contact .btn { min-height: 46px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gomel-hero[data-enter] .hero-copy, .gomel-hero[data-enter] .gomel-figure { animation: gomel-enter .48s ease-out both; }
+  .gomel-hero[data-enter] .gomel-figure { animation-delay: .08s; }
+  @keyframes gomel-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 800px) {
+  .gomel-hero-grid, .gomel-faq-layout { grid-template-columns: minmax(0, 1fr); }
+  .gomel-hero-grid { min-height: 0; }
+  .gomel-faq-layout .section-head { margin-bottom: 0; }
+}
+@media (max-width: 480px) {
+  .gomel-hero { padding-top: 20px; }
+  .gomel-hero-grid { padding-top: 24px; }
+  .gomel-hero h1 { font-size: clamp(1.55rem, 7.7vw, 2.3rem); }
+  .gomel-hero .hero-actions, .gomel-contact .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .gomel-hero .hero-actions .btn, .gomel-contact .hero-actions .btn { justify-content: center; }
+}

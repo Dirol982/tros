@@ -1,19 +1,37 @@
-document.documentElement.classList.add('js');
-const menu = document.querySelector('.menu-toggle');
-const nav = document.querySelector('#topnav');
-if (menu && nav) {
-  function setOpen(open) {
-    nav.classList.toggle('open', open);
-    menu.setAttribute('aria-expanded', String(open));
-    menu.querySelector('span').textContent = open ? 'Закрыть' : 'Меню';
+(function () {
+  // Мобильное меню
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    });
   }
-  menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') === 'false'));
-  nav.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      menu.focus();
-    }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && nav && btn && nav.classList.contains('open')) { btn.click(); btn.focus(); }
   });
-  matchMedia('(max-width: 760px)').addEventListener('change', () => setOpen(false));
-}
+  // Интерактивная схема троса: точки на чертеже ↔ карточки неисправностей
+  var spots = document.querySelectorAll('.hotspot');
+  var faults = document.querySelectorAll('.fault');
+  function activate(id) {
+    spots.forEach(function (s) { s.classList.toggle('is-active', s.dataset.part === id); });
+    faults.forEach(function (f) {
+      var on = f.dataset.part === id;
+      f.classList.toggle('is-active', on);
+      f.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  spots.forEach(function (s) {
+    s.addEventListener('click', function () { activate(s.dataset.part); });
+    s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(s.dataset.part); } });
+  });
+  faults.forEach(function (f) {
+    f.addEventListener('click', function () { activate(f.dataset.part); });
+    f.addEventListener('mouseenter', function () { activate(f.dataset.part); });
+  });
+  if (faults.length) activate(faults[0].dataset.part);
+
+})();
